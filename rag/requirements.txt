@@ -1,0 +1,16 @@
+fastapi
+uvicorn
+python-multipart
+langchain
+langchain-community
+langchain-openai
+langchain-huggingface
+langchain-milvus
+sentence-transformers
+unstructured[epub]
+pymilvus==2.5.1
+milvus-lite==2.5.1
+apscheduler
+sqlalchemy
+python-dotenv
+pypandoc
