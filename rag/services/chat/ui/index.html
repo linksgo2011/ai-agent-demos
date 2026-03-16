@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAG Chat Demo</title>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .markdown-body { font-size: 0.95rem; line-height: 1.6; }
+    </style>
+</head>
+<body class="bg-gray-100 h-screen overflow-hidden">
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        function App() {
+            const [query, setQuery] = useState("");
+            const [messages, setMessages] = useState([]);
+            const [documents, setDocuments] = useState([]);
+            const [loading, setLoading] = useState(false);
+            const messagesEndRef = useRef(null);
+
+            useEffect(() => {
+                fetchDocuments();
+            }, []);
+
+            useEffect(() => {
+                scrollToBottom();
+            }, [messages]);
+
+            const scrollToBottom = () => {
+                messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+            };
+
+            const fetchDocuments = async () => {
+                try {
+                    const res = await fetch('/api/documents');
+                    const data = await res.json();
+                    setDocuments(data);
+                } catch (err) {
+                    console.error("Failed to fetch documents", err);
+                }
+            };
+
+            const handleSend = async (e) => {
+                e.preventDefault();
+                if (!query.trim()) return;
+
+                const userMsg = { role: 'user', content: query };
+                setMessages(prev => [...prev, userMsg]);
+                setQuery("");
+                setLoading(true);
+
+                try {
+                    const res = await fetch('/api/chat', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ query: userMsg.content, history: messages })
+                    });
+                    const data = await res.json();
+                    
+                    const botMsg = { 
+                        role: 'assistant', 
+                        content: data.answer, 
+                        sources: data.sources 
+                    };
+                    setMessages(prev => [...prev, botMsg]);
+                } catch (err) {
+                    console.error(err);
+                    setMessages(prev => [...prev, { role: 'assistant', content: "Error: " + err.message }]);
+                } finally {
+                    setLoading(false);
+                }
+            };
+
+            return (
+                <div className="flex h-screen">
+                    {/* Sidebar */}
+                    <div className="w-64 bg-white border-r border-gray-200 p-4 flex flex-col hidden md:flex">
+                        <h2 className="text-xl font-bold mb-4 text-gray-800">Knowledge Base</h2>
+                        <div className="flex-1 overflow-y-auto">
+                            {documents.length === 0 ? (
+                                <p className="text-gray-500 text-sm">No documents ingested.</p>
+                            ) : (
+                                <ul className="space-y-2">
+                                    {documents.map(doc => (
+                                        <li key={doc.id} className="p-2 bg-gray-50 rounded text-sm border border-gray-100">
+                                            <div className="font-medium truncate" title={doc.filename}>{doc.filename}</div>
+                                            <div className={`text-xs mt-1 ${
+                                                doc.status === 'indexed' ? 'text-green-600' : 
+                                                doc.status === 'processing' ? 'text-blue-600' : 'text-gray-500'
+                                            }`}>
+                                                {doc.status}
+                                            </div>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+                        <div className="mt-4 pt-4 border-t border-gray-100 text-xs text-gray-400">
+                            RAG Demo v1.0
+                        </div>
+                    </div>
+
+                    {/* Chat Area */}
+                    <div className="flex-1 flex flex-col">
+                        <header className="bg-white border-b border-gray-200 p-4 shadow-sm flex justify-between items-center">
+                            <h1 className="text-lg font-semibold text-gray-800">Chat with Documents</h1>
+                            <button onClick={fetchDocuments} className="text-sm text-blue-600 hover:text-blue-800">Refresh Docs</button>
+                        </header>
+                        
+                        <div className="flex-1 overflow-y-auto p-4 space-y-4">
+                            {messages.length === 0 && (
+                                <div className="text-center text-gray-400 mt-20">
+                                    <p className="text-xl">👋 Welcome!</p>
+                                    <p className="mt-2">Ask questions about your documents.</p>
+                                </div>
+                            )}
+                            
+                            {messages.map((msg, idx) => (
+                                <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                                    <div className={`max-w-3xl rounded-lg p-4 ${
+                                        msg.role === 'user' 
+                                            ? 'bg-blue-600 text-white' 
+                                            : 'bg-white border border-gray-200 text-gray-800 shadow-sm'
+                                    }`}>
+                                        <div className="whitespace-pre-wrap">{msg.content}</div>
+                                        {msg.sources && msg.sources.length > 0 && (
+                                            <div className="mt-3 pt-3 border-t border-gray-100 text-xs">
+                                                <p className="font-semibold text-gray-500 mb-1">Sources:</p>
+                                                <ul className="space-y-1">
+                                                    {msg.sources.map((src, i) => (
+                                                        <li key={i} className="text-gray-400">
+                                                            {src.filename && `📄 ${src.filename}`} 
+                                                            {src.page && src.page !== 'N/A' && ` (Page ${src.page})`}
+                                                            {src.score && ` [${(src.score).toFixed(2)}]`}
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        )}
+                                    </div>
+                                </div>
+                            ))}
+                            {loading && (
+                                <div className="flex justify-start">
+                                    <div className="bg-gray-100 rounded-lg p-4 text-gray-500 animate-pulse">
+                                        Thinking...
+                                    </div>
+                                </div>
+                            )}
+                            <div ref={messagesEndRef} />
+                        </div>
+
+                        <div className="p-4 bg-white border-t border-gray-200">
+                            <form onSubmit={handleSend} className="flex gap-2">
+                                <input
+                                    type="text"
+                                    value={query}
+                                    onChange={(e) => setQuery(e.target.value)}
+                                    placeholder="Type your question..."
+                                    className="flex-1 border border-gray-300 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                                    disabled={loading}
+                                />
+                                <button 
+                                    type="submit" 
+                                    className="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 disabled:opacity-50 font-medium"
+                                    disabled={loading}
+                                >
+                                    Send
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>

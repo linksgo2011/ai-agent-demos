@@ -97,22 +97,22 @@ class VectorizationService:
     @staticmethod
     async def start_worker():
         print("Starting Vectorization Worker...")
-        # init_milvus() # Initialize Milvus collection on worker start - MOVED TO PROCESS LOOP TO AVOID BLOCKING
+        milvus_initialized = False
         while True:
             try:
-                try:
-                    init_milvus()
-                    # If successful, we can break or just continue to process
-                    # But if init_milvus() is just ensuring collection exists, it's fine to call it once.
-                    # Let's just catch error.
-                except Exception as e:
-                    print(f"Milvus init failed (retrying): {e}")
-                    await asyncio.sleep(5)
-                    continue
+                if not milvus_initialized:
+                    try:
+                        init_milvus()
+                        milvus_initialized = True
+                    except Exception as e:
+                        print(f"Milvus init failed (retrying): {e}")
+                        await asyncio.sleep(5)
+                        continue
 
                 await VectorizationService.process_pending_chunks()
             except Exception as e:
                 print(f"Vectorization worker error: {e}")
+                # Optional: Reset initialization on connection errors if needed
             await asyncio.sleep(5) # Poll every 5 seconds
 
     @staticmethod
