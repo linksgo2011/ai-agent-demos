@@ -1,0 +1,3 @@
+使用 Python + Gemini 实现。
+
+需要定制+部署全套服务（店铺自动发码），联系 VX: shaogefenhao

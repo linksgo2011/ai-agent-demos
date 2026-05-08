@@ -1,0 +1,44 @@
+{
+  "crawl_id": "01KN42NKX5QX4MBXC6P7CG63YX",
+  "endpoint": "crawl",
+  "version": "4f2d6bfc9ea3e54a",
+  "status": "completed",
+  "completed": 1,
+  "total": 1,
+  "url": "https://docs.xcrawl.com/doc/",
+  "data": [
+    {
+      "markdown": "[ Skip to content ](https://docs.xcrawl.com/doc/#VPContent)\nMenu\nOn this page \n#  Documentation \n![Copy page](https://docs.xcrawl.com/images/icon5.webp) Copy page\nXCrawl documentation index.\n## [Getting Started](https://docs.xcrawl.com/doc/#getting-started)\n  * [Quickstart](https://docs.xcrawl.com/doc/introduction/)\n  * [Skill+CLI](https://docs.xcrawl.com/doc/cli/)\n\n\n## [Standard Features](https://docs.xcrawl.com/doc/#standard-features)\n  * [Scrape](https://docs.xcrawl.com/doc/features/scrape/)\n  * [SERP](https://docs.xcrawl.com/doc/features/serp/overview/)\n  * [Map](https://docs.xcrawl.com/doc/features/map/)\n  * [Crawl](https://docs.xcrawl.com/doc/features/crawl/)\n\n\n## [Webhook Callbacks](https://docs.xcrawl.com/doc/#webhook-callbacks)\n  * [Overview](https://docs.xcrawl.com/doc/webhooks/overview/)\n\n\n## [Developer Guides](https://docs.xcrawl.com/doc/#developer-guides)\n  * [Authentication](https://docs.xcrawl.com/doc/developer-guides/authentication/)\n  * [Sync vs Async](https://docs.xcrawl.com/doc/developer-guides/sync-async/)\n  * [Output Formats](https://docs.xcrawl.com/doc/developer-guides/output-formats/)\n  * [Proxy Setup](https://docs.xcrawl.com/doc/developer-guides/proxies/)\n  * [JS Rendering](https://docs.xcrawl.com/doc/developer-guides/js-rendering/)\n  * [Credits & Billing](https://docs.xcrawl.com/doc/developer-guides/credits/)\n  * [OpenClaw](https://docs.xcrawl.com/doc/developer-guides/openclaw/)\n\n\n## [API Reference](https://docs.xcrawl.com/doc/#api-reference)\n  * [Overview](https://docs.xcrawl.com/doc/api-reference/overview/)\n  * [Scrape API](https://docs.xcrawl.com/doc/api-reference/scrape/)\n  * [Scrape Result API](https://docs.xcrawl.com/doc/api-reference/scrape-result/)\n  * [Search API](https://docs.xcrawl.com/doc/api-reference/search/)\n  * [Map API](https://docs.xcrawl.com/doc/api-reference/map/)\n  * [Crawl API](https://docs.xcrawl.com/doc/api-reference/crawl/)\n  * [Crawl Result API](https://docs.xcrawl.com/doc/api-reference/crawl-result/)\n\n\n0%\n",
+      "metadata": {
+        "author": null,
+        "contentType": "text/html",
+        "description": "XCrawl documentation index. Getting Started Standard Features Webhook Callbacks Developer Guides API Reference",
+        "favicon": "https://www.xcrawl.com/favicon.ico",
+        "keywords": null,
+        "og:description": "XCrawl documentation index. Getting Started Standard Features Webhook Callbacks Developer Guides API Reference",
+        "og:locale": "en-US",
+        "og:locale:alternate": "zh-CN",
+        "og:title": "Documentation",
+        "og:type": "article",
+        "og:url": "https://docs.xcrawl.com/doc/",
+        "proxy_location": "US",
+        "proxy_sticky_session": "sticky-b3910ebe",
+        "sourceURL": "https://docs.xcrawl.com/doc",
+        "statusCode": 200,
+        "timezone": "Wed, 01 Apr 2026 08:31:09 GMT",
+        "title": "Documentation | XCrawl Docs",
+        "url": "https://docs.xcrawl.com/doc/"
+      },
+      "traffic_bytes": 932,
+      "credits_used": 1,
+      "credits_detail": {
+        "base_cost": 1,
+        "traffic_cost": 0,
+        "json_extract_cost": 0
+      }
+    }
+  ],
+  "started_at": "2026-04-01T08:30:58Z",
+  "ended_at": "2026-04-01T08:31:13Z",
+  "total_credits_used": 1
+}

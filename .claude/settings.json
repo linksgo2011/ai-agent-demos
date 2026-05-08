@@ -1,0 +1,7 @@
+{
+  "env": {
+    "ANTHROPIC_AUTH_TOKEN": "sk-7c76c73240654bbd97536d944fcf04a8",
+    "ANTHROPIC_BASE_URL": "https://wanmotong.com"
+  },
+  "model": "opus[1m]"
+}
